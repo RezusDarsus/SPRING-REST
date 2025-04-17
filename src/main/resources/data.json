@@ -1,26 +1,18 @@
 {
   "trainingTypes": [
-    {
-      "trainingTypeName": "Boxing Basics"
-    },
-    {
-      "trainingTypeName": "Aerobic Dance"
-    },
-    {
-      "trainingTypeName": "Powerlifting"
-    },
-    {
-      "trainingTypeName": "Core Conditioning"
-    },
-    {
-      "trainingTypeName": "Balance & Coordination"
-    }
+    { "trainingTypeName": "Boxing Basics" },
+    { "trainingTypeName": "Aerobic Dance" },
+    { "trainingTypeName": "Powerlifting" },
+    { "trainingTypeName": "Core Conditioning" },
+    { "trainingTypeName": "Balance & Coordination" }
   ],
   "trainees": [
     {
       "user": {
         "firstName": "Emily",
-        "lastName": "Robinson"
+        "lastName": "Robinson",
+        "userName": "emily_robinson",
+        "password": "emily123"
       },
       "dateOfBirth": "1994-11-20",
       "address": "123 Elm Street"
@@ -28,7 +20,9 @@
     {
       "user": {
         "firstName": "James",
-        "lastName": "Harris"
+        "lastName": "Harris",
+        "userName": "james_harris",
+        "password": "james123"
       },
       "dateOfBirth": "1992-07-18",
       "address": "456 Willow Road"
@@ -38,14 +32,18 @@
     {
       "user": {
         "firstName": "Charlotte",
-        "lastName": "King"
+        "lastName": "King",
+        "userName": "charlotte_king",
+        "password": "charlotte123"
       },
       "specialization": "Powerlifting"
     },
     {
       "user": {
         "firstName": "Henry",
-        "lastName": "Scott"
+        "lastName": "Scott",
+        "userName": "henry_scott",
+        "password": "henry123"
       },
       "specialization": "Aerobic Dance"
     }
@@ -55,7 +53,9 @@
       "trainee": {
         "user": {
           "firstName": "Emily",
-          "lastName": "Robinson"
+          "lastName": "Robinson",
+          "userName": "emily_robinson",
+          "password": "emily123"
         },
         "dateOfBirth": "1994-11-20",
         "address": "123 Elm Street"
@@ -63,7 +63,9 @@
       "trainer": {
         "user": {
           "firstName": "Henry",
-          "lastName": "Scott"
+          "lastName": "Scott",
+          "userName": "henry_scott",
+          "password": "henry123"
         },
         "specialization": "Aerobic Dance"
       },
@@ -78,7 +80,9 @@
       "trainee": {
         "user": {
           "firstName": "James",
-          "lastName": "Harris"
+          "lastName": "Harris",
+          "userName": "james_harris",
+          "password": "james123"
         },
         "dateOfBirth": "1992-07-18",
         "address": "456 Willow Road"
@@ -86,7 +90,9 @@
       "trainer": {
         "user": {
           "firstName": "Charlotte",
-          "lastName": "King"
+          "lastName": "King",
+          "userName": "charlotte_king",
+          "password": "charlotte123"
         },
         "specialization": "Powerlifting"
       },

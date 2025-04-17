@@ -1,0 +1,13 @@
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  datasource:
+    url: jdbc:postgresql://prod-host:5432/prod_db
+    username: prod_user
+    password: prodpass
+
+  jpa:
+    hibernate:
+      ddl-auto: validate

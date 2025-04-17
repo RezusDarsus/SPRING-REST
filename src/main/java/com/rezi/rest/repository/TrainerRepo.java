@@ -4,10 +4,12 @@ import com.rezi.rest.entity.Trainer;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public interface TrainerRepo extends JpaRepository<Trainer, Integer> {
     @Query(value = """
     SELECT t.* FROM trainer t
@@ -27,6 +29,7 @@ public interface TrainerRepo extends JpaRepository<Trainer, Integer> {
             "LEFT JOIN Training t ON tr = t.trainer AND t.trainee.user.userName = :traineeUsername " +
             "WHERE t.id IS NULL")
     List<Trainer> findTrainersNotAssignedToTrainee(@Param("traineeUsername") String traineeUsername);
+    boolean existsByUser_UserName(String userName);
 
 
 }

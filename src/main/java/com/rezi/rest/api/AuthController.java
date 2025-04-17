@@ -1,4 +1,5 @@
 package com.rezi.rest.api;
+
 import com.rezi.rest.models.auth.ChangePasswordRequest;
 import com.rezi.rest.models.auth.LoginRequest;
 import com.rezi.rest.service.UserService;
@@ -9,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/auth")
@@ -27,7 +30,7 @@ public class AuthController {
             summary = "User login",
             description = "Processes user login with provided credentials"
     )
-    public ResponseEntity<String> login(@Valid @RequestBody LoginRequest request) {
+    public ResponseEntity<Map<String, String>> login(@Valid @RequestBody LoginRequest request) {
         log.info("User login attempt: {}", request.getUsername());
 
         boolean authenticated = !userService.isInvalidPassword(
@@ -39,11 +42,11 @@ public class AuthController {
             log.warn("Authentication failed for: {}", request.getUsername());
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
-                    .body("Username or password is incorrect");
+                    .body(Map.of("message", "Invalid username or password"));
         }
 
         log.info("User authenticated: {}", request.getUsername());
-        return ResponseEntity.ok("Login completed successfully");
+        return ResponseEntity.ok(Map.of("message", "Login successful"));
     }
 
     @PutMapping("/change-password")
@@ -51,7 +54,7 @@ public class AuthController {
             summary = "Update user password",
             description = "Enables users to modify their current password"
     )
-    public ResponseEntity<String> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
+    public ResponseEntity<Map<String, String>> changePassword(@Valid @RequestBody ChangePasswordRequest request) {
         log.info("Request to change password for user: {}", request.getUsername());
 
         try {
@@ -62,13 +65,13 @@ public class AuthController {
             );
 
             log.info("Password update successful for: {}", request.getUsername());
-            return ResponseEntity.ok("Password has been updated");
+            return ResponseEntity.ok(Map.of("message", "Password changed successfully"));
 
         } catch (IllegalArgumentException ex) {
             log.warn("Password update error for {}: {}", request.getUsername(), ex.getMessage());
             return ResponseEntity
                     .badRequest()
-                    .body("Error: " + ex.getMessage());
+                    .body(Map.of("message", ex.getMessage()));
         }
     }
 }

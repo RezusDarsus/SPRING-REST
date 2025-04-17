@@ -1,0 +1,9 @@
+spring:
+  config:
+    activate:
+      on-profile: stg
+
+  datasource:
+    url: jdbc:postgresql://stg-host:5432/staging_db
+    username: stg_user
+    password: stgpass

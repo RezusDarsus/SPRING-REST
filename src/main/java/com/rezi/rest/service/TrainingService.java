@@ -1,5 +1,6 @@
 package com.rezi.rest.service;
 
+import com.rezi.rest.config.CustomMetricsConfig;
 import com.rezi.rest.models.training.AddTrainingRequest;
 import com.rezi.rest.entity.Trainee;
 import com.rezi.rest.entity.Trainer;
@@ -26,10 +27,15 @@ public class TrainingService {
     private final TraineeRepo traineeRepo;
     private final TrainerRepo trainerRepo;
 
-    public Training createTraining(@Valid Training training) {
+    private final CustomMetricsConfig customMetrics;
+
+    public Training createTraining(Training training) {
+        Training saved = trainingRepo.save(training);
+        customMetrics.incrementTrainingCreated();
         log.info("created Training");
-        return trainingRepo.save(training);
+        return saved;
     }
+
     public Optional<Training> getTraining(int trainingId) {
         Optional<Training> training = trainingRepo.findById(trainingId);
         if (training.isPresent()) {

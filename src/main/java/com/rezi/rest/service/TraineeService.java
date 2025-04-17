@@ -1,12 +1,14 @@
 package com.rezi.rest.service;
 
 
+import com.rezi.rest.config.CustomMetricsConfig;
 import com.rezi.rest.models.trainee.TraineeProfileResponse;
 import com.rezi.rest.models.trainer.TrainerShortInfo;
 import com.rezi.rest.entity.Trainee;
 import com.rezi.rest.entity.Trainer;
 import com.rezi.rest.repository.TraineeRepo;
 import com.rezi.rest.repository.TrainerRepo;
+import com.rezi.rest.repository.UserRepo;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.java.Log;
@@ -22,11 +24,17 @@ import java.util.Optional;
 public class TraineeService {
     private final TraineeRepo traineeRepo;
     private final TrainerRepo trainerRepo;
+    private final UserRepo userRepo;
 
-    public Trainee createTrainee(@Valid Trainee trainee) {
-        log.info("Creating new trainee");
-        return traineeRepo.save(trainee);
+    private final CustomMetricsConfig customMetrics;
+
+    public Trainee createTrainee(Trainee trainee) {
+        Trainee saved = traineeRepo.save(trainee);
+        customMetrics.incrementTraineeRegistered();
+        log.info("created Trainee");
+        return saved;
     }
+
     public void deleteTrainee(String username) {
         traineeRepo.deleteByUsername(username);
         log.info("deleting trainee with ID");

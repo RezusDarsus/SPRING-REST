@@ -1,5 +1,6 @@
 package com.rezi.rest.service;
 
+import com.rezi.rest.config.CustomMetricsConfig;
 import com.rezi.rest.models.trainee.TraineeShortInfo;
 import com.rezi.rest.models.trainer.TrainerProfileResponse;
 import com.rezi.rest.entity.Trainer;
@@ -19,12 +20,15 @@ import java.util.Optional;
 public class TrainerService {
     private final TrainerRepo trainerRepo;
     private final TraineeRepo traineeRepo;
+    private final CustomMetricsConfig customMetrics;
 
-    public Trainer createTrainer(@Valid Trainer trainer) {
-
-        log.info("Create trainer");
-        return trainerRepo.save(trainer);
+    public Trainer createTrainer(Trainer trainer) {
+        Trainer saved = trainerRepo.save(trainer);
+        customMetrics.incrementTraineeRegistered();
+        log.info("created Trainer");
+        return saved;
     }
+
     public Optional<Trainer> getTrainerByUsername(String username) {
         Optional<Trainer> trainer = trainerRepo.findByUsername(username);
         if (trainer.isPresent()) {

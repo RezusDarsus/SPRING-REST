@@ -1,5 +1,7 @@
 package com.rezi.rest.entity;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -16,4 +18,9 @@ public class TrainingType {
 
     @Column(nullable = false, length = 50)
     private String trainingTypeName;
+
+    @JsonCreator
+    public static TrainingType fromString(String name) {
+        return new TrainingType(0, name);
+    }
 }
